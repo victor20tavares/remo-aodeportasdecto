@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padronização de CTO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .status {
+            margin-left: 8px;
+            font-weight: bold;
+        }
+        .status.v {
+            color: #10b981;
+        }
+        .status.x {
+            color: #ef4444;
+        }
+        .copied {
+            background-color: #d1fae5;
+            transition: background-color 0.3s;
+        }
+        .tab-container {
+            display: flex;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 1.5rem;
+        }
+        .tab {
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            background-color: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            border-bottom: none;
+            border-top-left-radius: 0.5rem;
+            border-top-right-radius: 0.5rem;
+            margin-right: 0.5rem;
+        }
+        .tab.active {
+            background-color: #ffffff;
+            border-bottom: 1px solid #ffffff;
+            font-weight: bold;
+        }
+        .tab-content {
+            display: none;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-lg p-6 w-full max-w-lg">
+        <div class="tab-container">
+            <div class="tab active" onclick="openTab('tabCTO')">Padronização de CTO</div>
+        </div>
+        <!-- Tab Padronização de CTO -->
+        <div id="tabCTO" class="tab-content active">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Padronização de CTO</h2>
+            <form id="ctoForm" class="space-y-4">
+                <div class="form-group">
+                    <label for="nome_cliente" class="block text-sm font-medium text-gray-700">Nome do Cliente</label>
+                    <input
+                        type="text"
+                        id="nome_cliente"
+                        name="nome_cliente"
+                        class="mt-1 w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        placeholder="Ex: Vanderson"
+                        oninput="updateStatus(this)"
+                    >
+                    <span class="status x">X</span>
+                </div>
+                <div class="form-group">
+                    <label for="cod" class="block text-sm font-medium text-gray-700">COD</label>
+                    <input
+                        type="text"
+                        id="cod"
+                        name="cod"
+                        class="mt-1 w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        placeholder="Ex: 215358"
+                        oninput="updateStatus(this)"
+                    >
+                    <span class="status x">X</span>
+                </div>
+                <div class="form-group">
+                    <label for="cto" class="block text-sm font-medium text-gray-700">CTO</label>
+                    <input
+                        type="text"
+                        id="cto"
+                        name="cto"
+                        class="mt-1 w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        placeholder="Ex: L.ceo7-cto11"
+                        oninput="updateStatus(this)"
+                    >
+                    <span class="status x">X</span>
+                </div>
+                <div class="form-group">
+                    <label class="block text-sm font-medium text-gray-700">Cliente Identificado na CTO</label>
+                    <div class="flex items-center space-x-4">
+                        <label><input type="radio" name="cliente_identificado" value="sim" onchange="updateStatus(this)"> SIM</label>
+                        <label><input type="radio" name="cliente_identificado" value="nao" onchange="updateStatus(this)"> NÃO</label>
+                    </div>
+                    <span class="status x">X</span>
+                </div>
+                <div class="form-group">
+                    <label for="status_identificado" class="block text-sm font-medium text-gray-700">Status Identificado</label>
+                    <input
+                        type="text"
+                        id="status_identificado"
+                        name="status_identificado"
+                        class="mt-1 w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        placeholder="Ex: sem alimentação"
+                        oninput="updateStatus(this)"
+                    >
+                    <span class="status x">X</span>
+                </div>
+                <div class="form-group">
+                    <label for="porta" class="block text-sm font-medium text-gray-700">Porta</label>
+                    <input
+                        type="text"
+                        id="porta"
+                        name="porta"
+                        class="mt-1 w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        placeholder="Ex: 8"
+                        oninput="updateStatus(this)"
+                    >
+                    <span class="status x">X</span>
+                </div>
+                <div class="form-group">
+                    <label for="total_portas" class="block text-sm font-medium text-gray-700">Total de Portas</label>
+                    <input
+                        type="number"
+                        id="total_portas"
+                        name="total_portas"
+                        class="mt-1 w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        placeholder="Ex: 16"
+                        oninput="updateStatus(this); updatePortFields(this)"
+                    >
+                    <span class="status x">X</span>
+                </div>
+                <div class="form-group">
+                    <label for="portas_conectadas" class="block text-sm font-medium text-gray-700">Portas Conectadas</label>
+                    <input
+                        type="number"
+                        id="portas_conectadas"
+                        name="portas_conectadas"
+                        class="mt-1 w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        placeholder="Ex: 15"
+                        oninput="updateStatus(this)"
+                    >
+                    <span class="status x">X</span>
+                </div>
+                <div id="portasContainer" class="form-group space-y-2">
+                    <label class="block text-sm font-medium text-gray-700">Configuração das Portas</label>
+                    <!-- Port fields will be dynamically generated -->
+                </div>
+                <div class="flex justify-end space-x-2">
+                    <button
+                        type="button"
+                        onclick="copiarDados('ctoForm')"
+                        class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition"
+                    >
+                        Copiar Dados
+                    </button>
+                    <button
+                        type="button"
+                        onclick="limparCampos('ctoForm')"
+                        class="bg-gray-600 text-white px-4 py-2 rounded-md hover:bg-gray-700 transition"
+                    >
+                        Limpar Campos
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let originalValues = {
+            ctoForm: {}
+        };
+
+        // Salva os valores originais dos campos
+        function saveOriginalValues(formId) {
+            const form = document.getElementById(formId);
+            const inputs = form.querySelectorAll('input, select, textarea');
+            originalValues[formId] = {};
+            inputs.forEach(input => {
+                originalValues[formId][input.name] = input.type === 'radio' ? (input.checked ? input.value : '') : input.value;
+            });
+        }
+
+        // Função para limpar os campos
+        function limparCampos(formId) {
+            const form = document.getElementById(formId);
+            const inputs = form.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                if (input.type === 'radio') {
+                    input.checked = originalValues[formId][input.name] === input.value;
+                } else {
+                    input.value = originalValues[formId][input.name] !== undefined ? originalValues[formId][input.name] : '';
+                }
+                updateStatus(input);
+            });
+            updatePortFields(document.getElementById('total_portas'));
+        }
+
+        // Função para atualizar status
+        function updateStatus(input) {
+            let statusElement;
+            if (input.type === 'radio') {
+                statusElement = input.parentElement.parentElement.nextElementSibling;
+                const radioGroup = document.getElementsByName(input.name);
+                const isChecked = Array.from(radioGroup).some(radio => radio.checked);
+                if (statusElement) {
+                    statusElement.textContent = isChecked ? 'V' : 'X';
+                    statusElement.classList.toggle('v', isChecked);
+                    statusElement.classList.toggle('x', !isChecked);
+                }
+            } else {
+                statusElement = input.nextElementSibling;
+                if (statusElement) {
+                    if (input.value.trim() === '') {
+                        statusElement.textContent = 'X';
+                        statusElement.classList.remove('v');
+                        statusElement.classList.add('x');
+                    } else {
+                        statusElement.textContent = 'V';
+                        statusElement.classList.remove('x');
+                        statusElement.classList.add('v');
+                    }
+                }
+            }
+        }
+
+        // Função para atualizar campos de portas dinamicamente
+        function updatePortFields(input) {
+            const totalPortas = parseInt(input.value) || 0;
+            const portasContainer = document.getElementById('portasContainer');
+            portasContainer.innerHTML = '<label class="block text-sm font-medium text-gray-700">Configuração das Portas</label>';
+            
+            for (let i = 1; i <= totalPortas; i++) {
+                const div = document.createElement('div');
+                div.className = 'flex items-center space-x-2';
+                div.innerHTML = `
+                    <label for="porta_${i}" class="text-sm font-medium text-gray-700">P${i}</label>
+                    <input
+                        type="text"
+                        id="porta_${i}"
+                        name="porta_${i}"
+                        class="mt-1 w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        placeholder="Ex: 102523 ou LIVRE"
+                        oninput="updateStatus(this)"
+                    >
+                    <span class="status x">X</span>
+                `;
+                portasContainer.appendChild(div);
+            }
+            // Atualiza status dos novos campos
+            portasContainer.querySelectorAll('input').forEach(input => updateStatus(input));
+        }
+
+        // Função para copiar dados
+        function copiarDados(formId) {
+            const form = document.getElementById(formId);
+            let dadosParaCopiar = '';
+
+            const nomeCliente = (form.nome_cliente.value || '').trim();
+            const cod = (form.cod.value || '').trim();
+            const cto = (form.cto.value || '').trim();
+            const clienteIdentificado = form.cliente_identificado.value || '';
+            const statusIdentificado = (form.status_identificado.value || '').trim();
+            const porta = (form.porta.value || '').trim();
+            const totalPortas = parseInt(form.total_portas.value) || 0;
+            const portasConectadas = (form.portas_conectadas.value || '').trim();
+
+            dadosParaCopiar += `Nome cliente: ${nomeCliente}\n`;
+            dadosParaCopiar += `COD: ${cod}\n`;
+            dadosParaCopiar += `CTO: ${cto}\n`;
+            dadosParaCopiar += `CLIENTE identificado na CTO: ${clienteIdentificado === 'sim' ? 'SIM ( x )' : clienteIdentificado === 'nao' ? 'NÃO ( )' : ''}\n`;
+            dadosParaCopiar += `Status Identificado: ${statusIdentificado}\n`;
+            dadosParaCopiar += `Porta: ${porta}\n\n`;
+            dadosParaCopiar += `cto: ${cto}\n`;
+            dadosParaCopiar += `possui ${totalPortas} Portas\n`;
+            dadosParaCopiar += `${portasConectadas} Conectados\n\n`;
+
+            for (let i = 1; i <= totalPortas; i++) {
+                const portaValue = (form[`porta_${i}`]?.value || '').trim();
+                dadosParaCopiar += `P${i}.${portaValue}\n`;
+            }
+
+            navigator.clipboard.writeText(dadosParaCopiar).then(() => {
+                const button = form.querySelector('button[onclick="copiarDados(\'' + formId + '\')"]');
+                button.classList.add('copied');
+                button.textContent = 'Copiado!';
+                setTimeout(() => {
+                    button.classList.remove('copied');
+                    button.textContent = 'Copiar Dados';
+                }, 1000);
+            }).catch(err => console.error('Erro ao copiar os dados: ', err));
+        }
+
+        // Função para abrir abas
+        function openTab(tabId) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const tabLinks = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            tabLinks.forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.querySelector(`.tab[onclick="openTab('${tabId}')"]`).classList.add('active');
+        }
+
+        // Inicializa status e valores
+        window.onload = function() {
+            saveOriginalValues('ctoForm');
+            const inputs = document.querySelectorAll('#ctoForm input, #ctoForm select, #ctoForm textarea');
+            inputs.forEach(input => {
+                updateStatus(input);
+            });
+            openTab('tabCTO');
+        };
+    </script>
+</body>
+</html>
